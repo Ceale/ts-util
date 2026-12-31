@@ -25,9 +25,9 @@ export const sleepAsync = wait
  * 如果需要异步的等待方法，请使用`wait`
  */
 export const sleep = (time: number): void => {
-    const start = Date.now()
-    while (true) if (Date.now() - start >= time) return
+    Atomics.wait(ia, 0, 0, time)
 }
+const ia = new Int32Array(new SharedArrayBuffer(4))
 
 /**
  * @alias sleep
