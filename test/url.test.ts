@@ -1,3 +1,5 @@
+/// <reference types="bun" />
+
 // --- 测试套件 ---
 const testCases: { input: string[], expected: string }[] = [
     // --- 你的期望 ---
@@ -36,6 +38,22 @@ const testCases: { input: string[], expected: string }[] = [
     // --- 包含协议头的特殊情况 ---
     { input: ["http://a", "b"], expected: "http://a/b" },
     { input: ["file:///a", "b"], expected: "file:///a/b" },
+
+    // --- Windows 反斜杠适配 ---
+    { input: ["a\\b", "c"], expected: "a/b/c" },
+    { input: ["a", "\\b\\"], expected: "a/b/" },
+    { input: ["\\a", "b"], expected: "/a/b" },
+    { input: ["a", "b\\..\\c"], expected: "a/c" },
+    { input: ["a\\b", "..", "c"], expected: "a/c" },
+    { input: ["a\\b\\c"], expected: "a/b/c" },
+    { input: ["a\\", "\\b\\", "\\c"], expected: "a/b/c" },
+    { input: ["\\\\domain\\a", "b"], expected: "//domain/a/b" },
+    { input: ["\\\\domain", "a\\"], expected: "//domain/a/" },
+    { input: ["a\\b", "..", "..", "c"], expected: "c" },
+    { input: ["..\\a", "b"], expected: "a/b" },
+    { input: ["a\\.\\b"], expected: "a/b" },
+    { input: ["/a\\b", "c"], expected: "/a/b/c" },
+    { input: ["a\\b\\c\\d"], expected: "a/b/c/d" },
 ]
 
 import { test, expect } from "bun:test"

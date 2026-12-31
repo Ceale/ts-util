@@ -7,7 +7,7 @@ export namespace uri {
     const innerSlash = /(?<=[^\/])\/(?=[^\/])/g
 
     /**
-     * 拼接路径字符串：
+     * 如你期望地拼接路径字符串：
      * - 解析路径中的 `.` 和 `..`
      * - 保留 URL 协议头 (如 `http://`) 和协议自适应的开头 (如 `//domain`)
      * - 保留主动传入的连续斜杠 (如 `a//b`)
@@ -32,6 +32,7 @@ export namespace uri {
         return path
         .filter(path => path.length > 0)
         .map((path, index, pathArray) => {
+            path = path.replaceAll("\\", "/")
             if (index === 0) {
                 // 最左边的那一段
                 return path
