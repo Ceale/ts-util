@@ -16,9 +16,9 @@ export const wait = async (time: number): Promise<void> => {
 export const sleepAsync = wait
 
 /**
- * 同步地等待指定时间，基于while和Date.now实现
+ * 同步地等待指定时间，基于Atomics.wait实现
  * 
- * **请慎用该方法，其可能导致cpu占用过高**
+ * **(!)注意：仅在允许Atomics.wait且存在SharedArrayBuffer的环境可用！**
  * @param time 时长，单位为毫秒
  * @returns void
  * @alias waitSync
@@ -27,7 +27,7 @@ export const sleepAsync = wait
 export const sleep = (time: number): void => {
     Atomics.wait(ia, 0, 0, time)
 }
-const ia = new Int32Array(new SharedArrayBuffer(4))
+const ia = typeof SharedArrayBuffer !== "undefined" ? new Int32Array(new SharedArrayBuffer(4)) : null as never
 
 /**
  * @alias sleep
